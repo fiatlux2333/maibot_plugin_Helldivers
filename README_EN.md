@@ -14,7 +14,7 @@ caching, rate-limited retries, glossary pre-substitution, and AI translation.
 ## Features
 
 - **Galactic-war image cards**: Dashboard overview, detailed statistics,
-  major order, personal order, war map, global events, faction warfront Top 10,
+  major order, war map, global events, faction warfront Top 10,
   and planet details.
 - **Companion screenshots with translation**: native webpage screenshots
   (news / homepage / DSS / planet) plus Chinese translation, with background
@@ -33,7 +33,6 @@ caching, rate-limited retries, glossary pre-substitution, and AI translation.
 | `/dashboard` | Galactic-war overview (real-time data, image) |
 | `/hd2stats` | Detailed galactic-war statistics (real-time data, image) |
 | `/order` | Current major order card |
-| `/po` | Current personal order |
 | `/map` | Galactic-war map (faction territory) |
 | `/warfront <faction>` | Faction warfront Top 10 (factions: Terminids / Automaton / Illuminate) |
 | `/global_events` (`events`) | Global events |
@@ -153,7 +152,7 @@ Full field list and descriptions: [`hd2/config_schema.py`](hd2/config_schema.py)
 - [Helldivers 2 Community API](https://api.helldivers2.dev) — galactic-war data
 - [Steam News API](https://store.steampowered.com/news/?appids=553850) — Steam update announcements
 - [Helldivers Wiki](https://helldivers.wiki.gg) — wiki articles
-- [Helldivers Companion](https://helldiverscompanion.com) — webpage screenshots and personal orders
+- [Helldivers Companion](https://helldiverscompanion.com) — webpage screenshots
 - Bilibili Galaxy News space — Galaxy News posts
 
 > Trend speed, estimated completion time, and faction warfronts are

@@ -1,7 +1,7 @@
 """maibot_plugin_Helldivers — Helldivers 2 银河战争查询插件（MaiBot 版）。
 
 自 astrbot_plugin_Helldivers v1.9.0 移植。指令:
-  /dashboard /hd2stats /order /personal_order /map /warfront
+  /dashboard /hd2stats /order /map /warfront
   /global_events /steam /wiki /hd2data /hd2ping
   /hd2news (+订阅/退订) /companion /dss /planet /hd2refresh
   /银河快报 (+订阅/退订)
@@ -79,7 +79,6 @@ Helldivers 2 银河战争 {PLUGIN_VERSION}
 /dashboard            银河战争总览（实时数据）
 /hd2stats             银河战争详细统计（实时数据）
 /major_order          主要任务（同 /order）
-/personal_order       个人任务
 /map                  战争地图（阵营领土）
 /dss                  Companion 民主空间站图文
 /global_events        全球事件
@@ -110,7 +109,6 @@ HDHELP_TEXT = f"""\
 /dashboard            银河战争总览（防御/解放/重点战线）
 /hd2stats             在线人数、击杀、命中率等统计
 /order                当前最高指令任务卡
-/po                   当前个人指令
 
 【Companion 截图 · 翻译】
 /hd2news              最新新闻（截图+翻译）
@@ -393,10 +391,6 @@ class HelldiversPlugin(MaiBotPlugin):
             translate_wiki=bool(cfg.translate_wiki),
             map_renderer=map_renderer,
             enable_map=bool(cfg.enable_map),
-            personal_order_api_url=str(cfg.personal_order_api_url or ""),
-            allow_private_personal_order_url=bool(
-                cfg.allow_private_personal_order_url
-            ),
             card_renderer=card_renderer,
             dashboard_renderer=dashboard_renderer,
             stats_renderer=stats_renderer,
@@ -1156,25 +1150,6 @@ class HelldiversPlugin(MaiBotPlugin):
             stream_id, paths, fallback="❌ 获取最高命令失败，请稍后重试。"
         )
         return True, f"已发送最高命令（{len(paths)} 张）", _CMD_WEIGHT
-
-    @Command(
-        "personal_order",
-        description="查看个人任务 Personal Order（图片）",
-        pattern=r"(?i)^\s*[/!]?\s*(?:personal_order|po|个人任务)\s*$",
-        timeout_ms=120000,
-    )
-    async def cmd_personal_order(self, **kwargs: Any) -> tuple[bool, str, int]:
-        stream_id = self._session_key(kwargs)
-        try:
-            paths = await self._svc().get_personal_order_image()
-        except Exception as e:
-            logger.exception(f"[HD2] /personal_order error: {e}")
-            await self._send_text(stream_id, "❌ 获取个人任务失败，请稍后重试。")
-            return True, "获取个人任务失败", _CMD_WEIGHT
-        await self._send_images(
-            stream_id, paths, fallback="❌ 获取个人任务失败，请稍后重试。"
-        )
-        return True, f"已发送个人任务（{len(paths)} 张）", _CMD_WEIGHT
 
     @Command(
         "map",

@@ -4,14 +4,14 @@
 
 > MaiBot 上的 Helldivers 2 银河战争图片情报插件。
 
-提供银河战争 Dashboard、实时统计、主要/个人任务、战争地图、战线排行、全球事件、
+提供银河战争 Dashboard、实时统计、主要任务、战争地图、战线排行、全球事件、
 Steam 公告、Helldivers Wiki、军需簿（武器·护甲·敌人）、Companion 网页截图翻译、
 B站银河快报订阅推送与数据源自诊断。内置双层缓存、限流重试、译名词表预替换与
 AI 翻译。
 
 ## 功能
 
-- **银河战争图片卡片**：Dashboard 总览、详细统计、主要任务、个人任务、战争地图、
+- **银河战争图片卡片**：Dashboard 总览、详细统计、主要任务、战争地图、
   全球事件、阵营战线 Top 10、星球详情
 - **Companion 截图翻译**：原网页截图（新闻/首页/DSS/星球）+ 中文翻译，后台预热，
   新闻更新自动推送到订阅群
@@ -26,7 +26,6 @@ AI 翻译。
 | `/dashboard`（总览 / 战况总览） | 银河战争总览（实时数据，图片） |
 | `/hd2stats` | 银河战争详细统计（实时数据，图片） |
 | `/order`（major_order / 最高命令） | 当前最高指令任务卡 |
-| `/po`（personal_order / 个人任务） | 当前个人指令 |
 | `/map`（地图） | 银河战争地图（阵营领土） |
 | `/warfront <阵营>`（战线） | 阵营战线 Top 10（阵营：Terminids / Automaton / Illuminate） |
 | `/global_events`（全球事件 / events） | 全球事件 |
@@ -124,7 +123,7 @@ MaiBot WebUI 的设置表单同样以中文展示；保存后插件自动按新�
 - [Helldivers 2 Community API](https://api.helldivers2.dev) — 银河战争数据
 - [Steam News API](https://store.steampowered.com/news/?appids=553850) — Steam 更新公告
 - [Helldivers Wiki](https://helldivers.wiki.gg) — Wiki 词条
-- [Helldivers Companion](https://helldiverscompanion.com) — 网页截图与个人任务
+- [Helldivers Companion](https://helldiverscompanion.com) — 网页截图
 - 银河快报 B站空间 — 快报动态
 
 > 趋势速度、预计完成时间和派系战线为插件估算结果，不代表官方结论。

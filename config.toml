@@ -273,15 +273,6 @@ map_visual_mode = "uploaded_reference"
 asset_manifest_path = ""
 
 
-# ──────────── 个人任务 ────────────
-
-# 个人任务 JSON 数据源 URL（默认 Companion 社区 CDN，插件会拒绝超过 3 天的旧快照）；未发现 Arrowhead 官方公开 Personal Order API
-personal_order_api_url = "https://cdn.helldiverscompanion.com/live/personalOrders/current.json"
-
-# 允许个人指令数据源访问私有网络；仅在使用可信的局域网或本机 JSON 服务时开启，开启后允许 HTTP 和私有 IP
-allow_private_personal_order_url = false
-
-
 # ──────────── 战役趋势 ────────────
 
 # 战役趋势历史保留小时数（1-3）；用于 Warfront 与 Dashboard 的近期净推进速率

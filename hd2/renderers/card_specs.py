@@ -226,75 +226,6 @@ def build_order_card(
     return card
 
 
-def build_personal_order_card(data: dict[str, Any] | list[Any] | None) -> Card:
-    card = Card(title="个人任务", accent=COLOR_MO, emblem="mo", footer=FOOTER)
-    if data is None:
-        card.text("暂时无法获取个人任务（Personal Order）。", muted=True)
-        card.text(
-            "默认 Companion 社区数据源当前不可用或快照已过期。"
-            "插件不会把旧任务显示为当前任务。",
-            muted=True,
-        )
-        return card
-    item: dict[str, Any] = {}
-    if isinstance(data, list):
-        if not data:
-            card.text("当前没有活跃的个人任务。", muted=True)
-            return card
-        item = data[0] if isinstance(data[0], dict) else {}
-    elif isinstance(data, dict):
-        if "setting" in data or "id" in data:
-            item = data
-        elif isinstance(data.get("data"), dict):
-            item = data["data"]
-        elif isinstance(data.get("assignment"), dict):
-            item = data["assignment"]
-        else:
-            item = data
-
-    setting = item.get("setting") if isinstance(item.get("setting"), dict) else {}
-    title = clean_game_text(
-        str(setting.get("overrideTitle") or item.get("title") or "个人任务")
-    )
-    brief = clean_game_text(
-        str(
-            setting.get("overrideBrief")
-            or item.get("brief")
-            or item.get("description")
-            or ""
-        )
-    )
-    task = clean_game_text(
-        str(
-            setting.get("taskDescription")
-            or item.get("task")
-            or item.get("message")
-            or ""
-        )
-    )
-    card.field("任务", title or "个人任务")
-    if brief:
-        card.field("简介", brief)
-    if task and task != brief:
-        card.field("说明", task)
-    expires = item.get("expiresIn") or item.get("expiration") or 0
-    reward = (
-        setting.get("reward")
-        if isinstance(setting.get("reward"), dict)
-        else item.get("reward")
-    )
-    amount = reward.get("amount") if isinstance(reward, dict) else 0
-    tail = []
-    exp_s = format_expires_in(expires) if isinstance(expires, (int, float)) else ""
-    if exp_s:
-        tail.append(("剩余时间", exp_s))
-    if amount:
-        tail.append(("奖励", format_number(amount)))
-    if tail:
-        card.grid(tail)
-    return card
-
-
 def build_dss_card(station: dict[str, Any] | None) -> Card:
     card = Card(
         title="民主空间站 · DSS",
@@ -708,7 +639,9 @@ def build_arsenal_card(item: dict[str, Any], *, aliases: list[str] | None = None
         title=f"{kind} · {name_zh}",
         accent=FACTION_COLORS["Humans"],
         emblem="super_earth",
-        footer="数据: HD2Tool (MIT) · helldivers.wiki.gg",
+        footer=str(
+            item.get("_footer") or "数据: HD2Tool (MIT) · helldivers.wiki.gg"
+        ),
     )
 
     # 基本信息网格
@@ -733,6 +666,9 @@ def build_arsenal_card(item: dict[str, Any], *, aliases: list[str] | None = None
 
     if aliases:
         card.text(f"玩家俗称: {'、'.join(aliases[:5])}", muted=True)
+    description = str(item.get("description") or "")
+    if description:
+        card.text(description[:160], muted=True)
 
     # 护甲属性
     armor = item.get("armor")
@@ -781,7 +717,7 @@ def build_arsenal_card(item: dict[str, Any], *, aliases: list[str] | None = None
                 elif value:
                     parts.append(f"{zh} {value}")
             if parts:
-                card.field(f"{label}{suffix}", " · ".join(parts[:5]))
+                card.field(f"{label}{suffix}", " · ".join(parts[:7]))
 
     # 操控属性（弹匣/射速等）
     handling = item.get("handling")
@@ -804,11 +740,15 @@ def build_arsenal_card(item: dict[str, Any], *, aliases: list[str] | None = None
     # 战备部署信息
     deploy = item.get("deployment")
     if isinstance(deploy, dict) and deploy.get("cooldownSeconds"):
-        card.field(
-            "战备",
-            f"冷却 {deploy['cooldownSeconds']}s"
-            + (f" · 输入码 {deploy['code']}" if deploy.get("code") else ""),
-        )
+        # 输入码方向 → 箭头符号（"↓↑→↑←↑"），避免打出 Python 原始列表
+        code = deploy.get("code")
+        code_text = ""
+        if isinstance(code, list) and code:
+            arrows = {"up": "↑", "down": "↓", "left": "←", "right": "→"}
+            code_text = " · 输入码 " + "".join(
+                arrows.get(str(step).lower(), "?") for step in code
+            )
+        card.field("战备", f"冷却 {deploy['cooldownSeconds']}s" + code_text)
 
     wiki = item.get("wiki") or {}
     if wiki.get("url"):
@@ -825,14 +765,18 @@ def build_arsenal_candidates_card(
         title=f"装备搜索 · {query}",
         accent=FACTION_COLORS["Humans"],
         emblem="super_earth",
-        footer="数据: HD2Tool (MIT) · 用 /hd2data <名称> 查看详情",
+        footer=(
+            "数据: HD2Tool + wiki.gg 补充目录"
+            if any(it.get("_source") == "dionatha" for it in items)
+            else "数据: HD2Tool (MIT) · 用 /hd2data <名称> 查看详情"
+        ),
     )
     if not items:
         card.text("未找到匹配装备。支持中文名、英文型号和玩家俗称（如 电喷/次抛/磁小轨）。", muted=True)
         return card
     for i, it in enumerate(items[:8], 1):
         kind = PRODUCT_KIND_ZH.get(str(it.get("productKind")), "装备")
-        name = str(it.get("nameZh") or "?")
+        name = str(it.get("nameZh") or it.get("nameEn") or "?")
         model = str(it.get("model") or "").strip()
         label = f"{name}（{model}）" if model else name
         card.text(f"[{i}] {label} · {kind}", muted=False)

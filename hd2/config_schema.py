@@ -445,21 +445,6 @@ class HD2Config(PluginConfigBase):
         description="本地图片素材 manifest 路径（留空使用插件内置素材）",
     )
 
-    # ---- 个人任务 ----
-    personal_order_api_url: str = Field(
-        default="https://cdn.helldiverscompanion.com/live/personalOrders/current.json",
-        description=(
-            "个人任务 JSON 数据源 URL（默认 Companion 社区 CDN，插件会拒绝超过 "
-            "3 天的旧快照）；未发现 Arrowhead 官方公开 Personal Order API"
-        ),
-    )
-    allow_private_personal_order_url: bool = Field(
-        default=False,
-        description=(
-            "允许个人指令数据源访问私有网络；仅在使用可信的局域网或本机 JSON 服务"
-            "时开启，开启后允许 HTTP 和私有 IP"
-        ),
-    )
 
     # ---- 战役趋势 ----
     campaign_history_hours: float = Field(
@@ -543,8 +528,6 @@ _LABEL_OVERRIDES: dict[str, str] = {
     "wiki_full_extract_chars": "Wiki 全文最大字符",
     "translate_wiki": "翻译 Wiki 摘要",
     "map_visual_mode": "地图视觉模式",
-    "personal_order_api_url": "个人任务数据源 URL",
-    "allow_private_personal_order_url": "允许访问私有网络",
     "campaign_history_hours": "趋势历史保留(小时)",
     "campaign_rate_window_minutes": "趋势采样窗口(分钟)",
     "dashboard_low_impact_threshold": "低影响星球阈值",

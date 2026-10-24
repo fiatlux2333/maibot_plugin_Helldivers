@@ -40,7 +40,7 @@ def main() -> int:
     commands = [c for c in components if c.get("type") == "COMMAND"]
     others = [c for c in components if c.get("type") != "COMMAND"]
     print(f"[OK] 组件总数 {len(components)}，其中 Command {len(commands)} 个")
-    assert len(commands) == 23, f"应为 23 条命令，实际 {len(commands)}"
+    assert len(commands) == 22, f"应为 22 条命令，实际 {len(commands)}"
     assert not others, f"存在非 Command 组件: {others}"
 
     names = [c["name"] for c in commands]
@@ -50,8 +50,8 @@ def main() -> int:
     # ---- 模拟消息匹配测试 ----
     samples_ok = [
         "/hd2", "hd2", "HELLDIVERS", "/hd2help", "/hd2stats", "总览",
-        "/dashboard", "战况总览", "/order", "最高命令", "major_order", "/po",
-        "个人任务", "/map", "地图", "/warfront Terminids", "战线 机器人",
+        "/dashboard", "战况总览", "/order", "最高命令", "major_order",
+        "/map", "地图", "/warfront Terminids", "战线 机器人",
         "/global_events", "全球事件", "events", "/steam", "/wiki 磁轨炮",
         "wiki 心得 -f", "维基 泰坦", "/hd2data 电喷", "军需簿 泰坦",
         "/hd2ping", "诊断", "/hd2news", "hd2news订阅", "news_subscribe",
@@ -63,7 +63,7 @@ def main() -> int:
     samples_no = [
         "hd2statsx", "hd", "po2", "orders", "mapping", "steak", "wiki2",
         "银河快报推", "首页x", "dsss", "你好", "银河快报订阅了",
-        "/hd2news订阅x", "随机聊天消息",
+        "/hd2news订阅x", "随机聊天消息", "/po", "personal_order", "个人任务",
     ]
     compiled = [
         (c["name"], re.compile(c["metadata"]["command_pattern"])) for c in commands
@@ -81,10 +81,10 @@ def main() -> int:
     from maibot_sdk import PluginConfigBase  # noqa: F401 确认可导入
     model = instance.config_model()
     data = model.model_dump()
-    assert len(data) == 88, f"配置项应为 87 业务项 + 1 保留节，实际 {len(data)}"
+    assert len(data) == 86, f"配置项应为 85 业务项 + 1 保留节，实际 {len(data)}"
     assert data["plugin"]["config_version"] == "1", "保留 [plugin] 节缺失"
     assert data["war_id"] == 801 and data["api_base"] == "https://api.helldivers2.dev"
-    print("[OK] 配置模型默认值可实例化：87 业务项 + [plugin] 保留节")
+    print("[OK] 配置模型默认值可实例化：85 业务项 + [plugin] 保留节")
 
     # ---- 参数捕获组 ----
     warfront = next(c for c in commands if c["name"] == "warfront")
