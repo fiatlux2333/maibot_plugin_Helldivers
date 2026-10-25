@@ -1,10 +1,10 @@
-"""从 hd2/config_schema.py 生成带中文注释的 config.toml。
+"""从 hd2/config_schema.py 本地预览带中文注释的 config.toml 默认值。
 
-仓库附带生成结果，用户安装即得中文注释配置；Runner 加载时以
-"更新已有键、补充缺失键"策略合并（tomlkit 保留注释），仅在配置
-版本升级时才整体重写。
+config.toml 不入库（由 Runner 生成与维护，见 .gitignore）；本脚本仅用于
+开发时快速核对中文注释与模型默认值是否一致（自校验 86 项）。
 
 用法：在仓库根目录执行  python tools/gen_config_toml.py
+（生成物在本地，受 .gitignore 保护，不会被提交）
 """
 
 from __future__ import annotations

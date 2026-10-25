@@ -60,10 +60,10 @@ All commands accept both a `/` prefix and the bare command word (e.g. `总览`,
    `_manifest.json` (aiohttp, Pillow) are installed automatically by the
    dependency pipeline; you can also run `pip install -r requirements.txt`
    manually.
-3. On first load the Runner validates and merges `config.toml`. The shipped
-   `config.toml` comes with Chinese comments and default values (the Runner
-   merges by filling in missing fields and keeps the comments); you can also
-   edit it in the MaiBot WebUI.
+3. On first load the Runner generates and maintains `config.toml`
+   automatically (86 default fields including the reserved section); every
+   field is documented in Chinese in the MaiBot WebUI plugin-config form, and
+   saving there takes effect immediately.
 
 ### Optional: Companion webpage screenshots (off by default)
 
@@ -109,11 +109,11 @@ build number appears in the `playwright install` error message.
 
 ## Configuration
 
-The shipped `config.toml` comes with Chinese comments and default values
-(86 fields including the Runner-reserved section); the MaiBot WebUI settings
-form is shown in Chinese as well. After saving, the plugin automatically
-rebuilds its components from the new config (with a ~3s debounce), so no
-reload is needed. Key fields:
+`config.toml` is generated and maintained by the Runner (86 fields
+including the Runner-reserved section); the MaiBot WebUI settings form
+shows every field name and description in Chinese. After saving, the plugin
+automatically rebuilds its components from the new config (with a ~3s
+debounce), so no reload is needed. Key fields:
 
 | Field | Description |
 |---|---|
@@ -124,7 +124,7 @@ reload is needed. Key fields:
 | `companion_render_backend` | playwright (recommended) / local / browserless |
 | `enable_bilibili_galaxy_news` | Bilibili Galaxy News push master switch (off by default) |
 | `bilibili_cookie` | Bilibili cookie; must contain SESSDATA; do not commit to the repo |
-| `enable_translation` | AI translation switch; see `translation_*` fields in config.toml |
+| `enable_translation` | AI translation switch; see `translation_*` field descriptions in the WebUI form |
 
 Full field list and descriptions: [`hd2/config_schema.py`](hd2/config_schema.py)
 (consistent with the WebUI).

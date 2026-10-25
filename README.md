@@ -51,9 +51,8 @@ AI 翻译。
 2. 启动 MaiBot（或重载插件）。`_manifest.json` 中声明的 Python 依赖
    （aiohttp、Pillow）会由依赖管线自动安装；也可手动执行
    `pip install -r requirements.txt`。
-3. Runner 首次加载时校验并合并 `config.toml`。仓库附带的
-   `config.toml` 自带**中文注释**与默认值（Runner 以"补齐缺失字段"
-   方式合并，注释会保留）；也可在 MaiBot WebUI 中修改。
+3. Runner 首次加载时自动生成并维护 `config.toml`（86 项默认值，含保留节）；
+   各字段的中文说明见 MaiBot WebUI 的插件配置表单，保存即生效。
 
 ### 可选：Companion 网页截图（默认关闭）
 
@@ -90,8 +89,8 @@ Chrome），解压到 `~/.cache/ms-playwright/chromium_headless_shell-<build>/` 
 
 ## 配置
 
-仓库附带的 `config.toml` 已带**中文注释**与默认值（86 项，含 Runner 保留节），
-MaiBot WebUI 的设置表单同样以中文展示；保存后插件自动按新配置重建组件（约 3 秒防抖），无需重载。关键字段：
+`config.toml` 由 Runner 自动生成与维护（86 项，含 Runner 保留节），
+MaiBot WebUI 的设置表单以中文展示各字段名称与说明；保存后插件自动按新配置重建组件（约 3 秒防抖），无需重载。关键字段：
 
 | 配置 | 说明 |
 |---|---|
@@ -102,7 +101,7 @@ MaiBot WebUI 的设置表单同样以中文展示；保存后插件自动按新�
 | `companion_render_backend` | playwright（推荐）/ local / browserless |
 | `enable_bilibili_galaxy_news` | B站银河快报推送总开关（默认关） |
 | `bilibili_cookie` | B站 Cookie，必须包含 SESSDATA；勿提交到仓库 |
-| `enable_translation` | AI 翻译开关；`translation_*` 系列配置详见 config.toml 注释 |
+| `enable_translation` | AI 翻译开关；`translation_*` 系列配置详见 WebUI 表单的字段说明 |
 
 完整字段与说明见 [`hd2/config_schema.py`](hd2/config_schema.py)（与 WebUI 展示一致）。
 

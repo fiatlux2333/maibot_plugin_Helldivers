@@ -2,5 +2,5 @@
 
 PLUGIN_NAME = "maibot_plugin_Helldivers"
 PLUGIN_AUTHOR = "牡蛎"
-PLUGIN_VERSION = "v1.2.1"
+PLUGIN_VERSION = "v1.2.2"
 USER_AGENT = f"{PLUGIN_NAME}/{PLUGIN_VERSION.lstrip('v')}"
