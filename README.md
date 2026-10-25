@@ -90,7 +90,7 @@ Chrome），解压到 `~/.cache/ms-playwright/chromium_headless_shell-<build>/` 
 
 ## 配置
 
-仓库附带的 `config.toml` 已带**中文注释**与默认值（88 项，含 Runner 保留节），
+仓库附带的 `config.toml` 已带**中文注释**与默认值（86 项，含 Runner 保留节），
 MaiBot WebUI 的设置表单同样以中文展示；保存后插件自动按新配置重建组件（约 3 秒防抖），无需重载。关键字段：
 
 | 配置 | 说明 |
@@ -121,6 +121,8 @@ MaiBot WebUI 的设置表单同样以中文展示；保存后插件自动按新�
 ## 数据源
 
 - [Helldivers 2 Community API](https://api.helldivers2.dev) — 银河战争数据
+- HD2Tool 装备目录（GitHub raw 及 gh-proxy.org / cdn.jsdelivr.net 镜像） — 武器/战备/护甲数值与中文译名
+- dionatha 补充目录（helldivers-api.dionatha.com.br，wiki.gg 数据每日同步） — HD2Tool 未收录的新装备/债券兜底
 - [Steam News API](https://store.steampowered.com/news/?appids=553850) — Steam 更新公告
 - [Helldivers Wiki](https://helldivers.wiki.gg) — Wiki 词条
 - [Helldivers Companion](https://helldiverscompanion.com) — 网页截图

@@ -110,7 +110,7 @@ build number appears in the `playwright install` error message.
 ## Configuration
 
 The shipped `config.toml` comes with Chinese comments and default values
-(88 fields including the Runner-reserved section); the MaiBot WebUI settings
+(86 fields including the Runner-reserved section); the MaiBot WebUI settings
 form is shown in Chinese as well. After saving, the plugin automatically
 rebuilds its components from the new config (with a ~3s debounce), so no
 reload is needed. Key fields:
@@ -150,6 +150,8 @@ Full field list and descriptions: [`hd2/config_schema.py`](hd2/config_schema.py)
 ## Data Sources
 
 - [Helldivers 2 Community API](https://api.helldivers2.dev) — galactic-war data
+- HD2Tool gear catalog (GitHub raw plus gh-proxy.org / cdn.jsdelivr.net mirrors) — weapon/stratagem/armor stats and Chinese names
+- dionatha supplementary catalog (helldivers-api.dionatha.com.br, daily-synced wiki.gg data) — fallback for gear/bonds not yet in HD2Tool
 - [Steam News API](https://store.steampowered.com/news/?appids=553850) — Steam update announcements
 - [Helldivers Wiki](https://helldivers.wiki.gg) — wiki articles
 - [Helldivers Companion](https://helldiverscompanion.com) — webpage screenshots
